@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bluebook Citation Generator</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Gradient Background -->
+  <div class="gradient-bg"></div>
+
+  <!-- Particles Background -->
+  <div id="particles-js"></div>
+
+  <!-- Main Container -->
+  <div id="container">
+    <h1>Bluebook Citation Generator</h1>
+    <p class="subtitle">Generate accurate Bluebook citations in seconds.</p>
+    <p class="disclaimer-note">By using this tool, you agree to the <a href="#" id="disclaimer-link-top">disclaimer</a>.</p>
+
+    <form id="citation-form">
+      <label for="source-type">Source Type <span class="required">*</span></label>
+      <select id="source-type" name="source-type" required aria-label="Select citation source type">
+        <option value="" disabled selected>Select a Source Type</option>
+        <optgroup label="Cases">
+          <option value="case">Case</option>
+        </optgroup>
+        <optgroup label="Constitutions &amp; Statutes">
+          <option value="constitution">Constitution</option>
+          <option value="statute">Statute</option>
+          <option value="federal-regulation">Federal Regulation</option>
+          <option value="federal-register">Federal Register</option>
+        </optgroup>
+        <optgroup label="Legislative Materials">
+          <option value="bill">Bill / Resolution</option>
+          <option value="committee-report">Committee Report</option>
+          <option value="hearing">Hearing</option>
+        </optgroup>
+        <optgroup label="Secondary Sources">
+          <option value="book">Book</option>
+          <option value="journal">Journal Article</option>
+          <option value="newspaper">Newspaper Article</option>
+        </optgroup>
+        <optgroup label="Other Sources">
+          <option value="internet">Internet Source</option>
+          <option value="court-document">Court Document</option>
+        </optgroup>
+      </select>
+
+      <!-- Case Fields (B10) -->
+      <div id="case-fields" class="citation-fields">
+          <label for="case-name">Case Name <span class="required">*</span></label>
+          <input type="text" id="case-name" name="case-name" placeholder="e.g., Marbury v. Madison" required>
+
+          <label for="case-volume">Volume <span class="required">*</span></label>
+          <input type="text" id="case-volume" name="case-volume" placeholder="e.g., 531" required>
+
+          <label for="case-reporter">Reporter <span class="required">*</span></label>
+          <input type="text" id="case-reporter" name="case-reporter" placeholder="e.g., U.S., F.2d, S. Ct." required>
+
+          <label for="case-page">Starting Page <span class="required">*</span></label>
+          <input type="text" id="case-page" name="case-page" placeholder="e.g., 98" required>
+
+          <label for="case-pincite">Pincite</label>
+          <input type="text" id="case-pincite" name="case-pincite" placeholder="e.g., 144">
+
+          <label for="case-court">Court</label>
+          <input type="text" id="case-court" name="case-court" placeholder="e.g., 9th Cir. (omit for U.S. Supreme Court)">
+
+          <label for="case-year">Year <span class="required">*</span></label>
+          <input type="text" id="case-year" name="case-year" placeholder="e.g., 2000" required>
+      </div>
+
+      <!-- Constitution Fields (B11) -->
+      <div id="constitution-fields" class="citation-fields">
+          <label for="constitution-jurisdiction">Jurisdiction <span class="required">*</span></label>
+          <select id="constitution-jurisdiction" name="constitution-jurisdiction" required>
+              <option value="" disabled selected>Select Jurisdiction</option>
+              <option value="U.S.">U.S. (Federal)</option>
+              <option value="Ala.">Alabama</option>
+              <option value="Alaska">Alaska</option>
+              <option value="Ariz.">Arizona</option>
+              <option value="Ark.">Arkansas</option>
+              <option value="Cal.">California</option>
+              <option value="Colo.">Colorado</option>
+              <option value="Conn.">Connecticut</option>
+              <option value="Del.">Delaware</option>
+              <option value="Fla.">Florida</option>
+              <option value="Ga.">Georgia</option>
+              <option value="Haw.">Hawaii</option>
+              <option value="Idaho">Idaho</option>
+              <option value="Ill.">Illinois</option>
+              <option value="Ind.">Indiana</option>
+              <option value="Iowa">Iowa</option>
+              <option value="Kan.">Kansas</option>
+              <option value="Ky.">Kentucky</option>
+              <option value="La.">Louisiana</option>
+              <option value="Me.">Maine</option>
+              <option value="Md.">Maryland</option>
+              <option value="Mass.">Massachusetts</option>
+              <option value="Mich.">Michigan</option>
+              <option value="Minn.">Minnesota</option>
+              <option value="Miss.">Mississippi</option>
+              <option value="Mo.">Missouri</option>
+              <option value="Mont.">Montana</option>
+              <option value="Neb.">Nebraska</option>
+              <option value="Nev.">Nevada</option>
+              <option value="N.H.">New Hampshire</option>
+              <option value="N.J.">New Jersey</option>
+              <option value="N.M.">New Mexico</option>
+              <option value="N.Y.">New York</option>
+              <option value="N.C.">North Carolina</option>
+              <option value="N.D.">North Dakota</option>
+              <option value="Ohio">Ohio</option>
+              <option value="Okla.">Oklahoma</option>
+              <option value="Or.">Oregon</option>
+              <option value="Pa.">Pennsylvania</option>
+              <option value="R.I.">Rhode Island</option>
+              <option value="S.C.">South Carolina</option>
+              <option value="S.D.">South Dakota</option>
+              <option value="Tenn.">Tennessee</option>
+              <option value="Tex.">Texas</option>
+              <option value="Utah">Utah</option>
+              <option value="Vt.">Vermont</option>
+              <option value="Va.">Virginia</option>
+              <option value="Wash.">Washington</option>
+              <option value="W. Va.">West Virginia</option>
+              <option value="Wis.">Wisconsin</option>
+              <option value="Wyo.">Wyoming</option>
+          </select>
+
+          <label for="constitution-part-type">Part Type <span class="required">*</span></label>
+          <select id="constitution-part-type" name="constitution-part-type" required>
+              <option value="" disabled selected>Select Part Type</option>
+              <option value="art.">Article</option>
+              <option value="amend.">Amendment</option>
+          </select>
+
+          <label for="constitution-part-number">Part Number <span class="required">*</span></label>
+          <input type="text" id="constitution-part-number" name="constitution-part-number" placeholder="e.g., I, XIV, 4" required>
+
+          <label for="constitution-section">Section</label>
+          <input type="text" id="constitution-section" name="constitution-section" placeholder="e.g., 8, 1">
+
+          <label for="constitution-clause">Clause</label>
+          <input type="text" id="constitution-clause" name="constitution-clause" placeholder="e.g., 10">
+      </div>
+
+      <!-- Statute Fields (B12) -->
+      <div id="statute-fields" class="citation-fields">
+          <label for="statute-title">Title Number</label>
+          <input type="text" id="statute-title" name="statute-title" placeholder="e.g., 42">
+
+          <label for="statute-code">Code Name <span class="required">*</span></label>
+          <input type="text" id="statute-code" name="statute-code" placeholder="e.g., U.S.C." required>
+
+          <label for="statute-section">Section <span class="required">*</span></label>
+          <input type="text" id="statute-section" name="statute-section" placeholder="e.g., 1983" required>
+
+          <label for="statute-subsection">Subsection</label>
+          <input type="text" id="statute-subsection" name="statute-subsection" placeholder="e.g., (a)(3)">
+
+          <label for="statute-year">Year <span class="required">*</span></label>
+          <input type="text" id="statute-year" name="statute-year" placeholder="e.g., 2012" required>
+      </div>
+
+      <!-- Federal Regulation Fields (B14) -->
+      <div id="federal-regulation-fields" class="citation-fields">
+          <label for="fed-reg-title">Title Number <span class="required">*</span></label>
+          <input type="text" id="fed-reg-title" name="fed-reg-title" placeholder="e.g., 40" required>
+
+          <label for="fed-reg-code">Code <span class="required">*</span></label>
+          <input type="text" id="fed-reg-code" name="fed-reg-code" value="C.F.R." placeholder="e.g., C.F.R." required>
+
+          <label for="fed-reg-section">Section <span class="required">*</span></label>
+          <input type="text" id="fed-reg-section" name="fed-reg-section" placeholder="e.g., 141.32" required>
+
+          <label for="fed-reg-year">Year <span class="required">*</span></label>
+          <input type="text" id="fed-reg-year" name="fed-reg-year" placeholder="e.g., 2015" required>
+      </div>
+
+      <!-- Federal Register Fields (B14) -->
+      <div id="federal-register-fields" class="citation-fields">
+          <label for="fed-register-volume">Volume <span class="required">*</span></label>
+          <input type="text" id="fed-register-volume" name="fed-register-volume" placeholder="e.g., 80" required>
+
+          <label for="fed-register-page">Page <span class="required">*</span></label>
+          <input type="text" id="fed-register-page" name="fed-register-page" placeholder="e.g., 64,662" required>
+
+          <label for="fed-register-pincite">Pincite</label>
+          <input type="text" id="fed-register-pincite" name="fed-register-pincite" placeholder="e.g., 64,663">
+
+          <label for="fed-register-date">Date <span class="required">*</span></label>
+          <input type="text" id="fed-register-date" name="fed-register-date" placeholder="Select date" required>
+      </div>
+
+      <!-- Bill / Resolution Fields (B13) -->
+      <div id="bill-fields" class="citation-fields">
+          <label for="bill-type">Type <span class="required">*</span></label>
+          <select id="bill-type" name="bill-type" required>
+              <option value="" disabled selected>Select Type</option>
+              <option value="H.R.">House Bill (H.R.)</option>
+              <option value="S.">Senate Bill (S.)</option>
+              <option value="H.R. Res.">House Resolution (H.R. Res.)</option>
+              <option value="S. Res.">Senate Resolution (S. Res.)</option>
+              <option value="H.R.J. Res.">House Joint Resolution (H.R.J. Res.)</option>
+              <option value="S.J. Res.">Senate Joint Resolution (S.J. Res.)</option>
+          </select>
+
+          <label for="bill-number">Number <span class="required">*</span></label>
+          <input type="text" id="bill-number" name="bill-number" placeholder="e.g., 1234" required>
+
+          <label for="bill-congress">Congress <span class="required">*</span></label>
+          <input type="text" id="bill-congress" name="bill-congress" placeholder="e.g., 114th Cong." required>
+
+          <label for="bill-year">Year <span class="required">*</span></label>
+          <input type="text" id="bill-year" name="bill-year" placeholder="e.g., 2015" required>
+      </div>
+
+      <!-- Committee Report Fields (B13) -->
+      <div id="committee-report-fields" class="citation-fields">
+          <label for="report-chamber">Chamber <span class="required">*</span></label>
+          <select id="report-chamber" name="report-chamber" required>
+              <option value="" disabled selected>Select Chamber</option>
+              <option value="H.R.">House (H.R.)</option>
+              <option value="S.">Senate (S.)</option>
+          </select>
+
+          <label for="report-congress-number">Report Number <span class="required">*</span></label>
+          <input type="text" id="report-congress-number" name="report-congress-number" placeholder="e.g., 104-879" required>
+
+          <label for="report-page">Page</label>
+          <input type="text" id="report-page" name="report-page" placeholder="e.g., 4">
+
+          <label for="report-year">Year <span class="required">*</span></label>
+          <input type="text" id="report-year" name="report-year" placeholder="e.g., 1997" required>
+      </div>
+
+      <!-- Hearing Fields (B13) -->
+      <div id="hearing-fields" class="citation-fields">
+          <label for="hearing-title">Title <span class="required">*</span></label>
+          <input type="text" id="hearing-title" name="hearing-title" placeholder="Full title of hearing" required>
+
+          <label for="hearing-committee">Committee <span class="required">*</span></label>
+          <input type="text" id="hearing-committee" name="hearing-committee" placeholder="e.g., S. Comm. on the Judiciary" required>
+
+          <label for="hearing-congress">Congress <span class="required">*</span></label>
+          <input type="text" id="hearing-congress" name="hearing-congress" placeholder="e.g., 114th Cong." required>
+
+          <label for="hearing-year">Year <span class="required">*</span></label>
+          <input type="text" id="hearing-year" name="hearing-year" placeholder="e.g., 2015" required>
+
+          <label for="hearing-witness">Witness (statement of)</label>
+          <input type="text" id="hearing-witness" name="hearing-witness" placeholder="e.g., John Smith, Director, FBI">
+      </div>
+
+      <!-- Book Fields (B15) -->
+      <div id="book-fields" class="citation-fields">
+          <label for="book-author">Author(s) <span class="required">*</span></label>
+          <input type="text" id="book-author" name="book-author" placeholder="e.g., Laurence H. Tribe" required>
+
+          <label for="book-title">Title <span class="required">*</span></label>
+          <input type="text" id="book-title" name="book-title" placeholder="e.g., American Constitutional Law" required>
+
+          <label for="book-page">Page / Section</label>
+          <input type="text" id="book-page" name="book-page" placeholder="e.g., 45 or § 15-4, at 1314">
+
+          <label for="book-edition">Edition</label>
+          <input type="text" id="book-edition" name="book-edition" placeholder="e.g., 2d ed.">
+
+          <label for="book-publisher">Publisher</label>
+          <input type="text" id="book-publisher" name="book-publisher" placeholder="e.g., Foundation Press">
+
+          <label for="book-year">Year <span class="required">*</span></label>
+          <input type="text" id="book-year" name="book-year" placeholder="e.g., 1988" required>
+      </div>
+
+      <!-- Journal Article Fields (B16) -->
+      <div id="journal-fields" class="citation-fields">
+          <label for="journal-author">Author <span class="required">*</span></label>
+          <input type="text" id="journal-author" name="journal-author" placeholder="e.g., Edward L. Rubin" required>
+
+          <label for="journal-title">Article Title <span class="required">*</span></label>
+          <input type="text" id="journal-title" name="journal-title" required>
+
+          <label for="journal-volume">Volume <span class="required">*</span></label>
+          <input type="text" id="journal-volume" name="journal-volume" placeholder="e.g., 87" required>
+
+          <label for="journal-name">Journal Name <span class="required">*</span></label>
+          <input type="text" id="journal-name" name="journal-name" placeholder="e.g., Yale L.J." required>
+
+          <label for="journal-page">Starting Page <span class="required">*</span></label>
+          <input type="text" id="journal-page" name="journal-page" placeholder="e.g., 1057" required>
+
+          <label for="journal-pincite">Pincite</label>
+          <input type="text" id="journal-pincite" name="journal-pincite" placeholder="e.g., 1065-69">
+
+          <label for="journal-year">Year <span class="required">*</span></label>
+          <input type="text" id="journal-year" name="journal-year" placeholder="e.g., 1978" required>
+      </div>
+
+      <!-- Newspaper Article Fields (B16) -->
+      <div id="newspaper-fields" class="citation-fields">
+          <label for="newspaper-author">Author</label>
+          <input type="text" id="newspaper-author" name="newspaper-author">
+
+          <label for="newspaper-title">Article Title <span class="required">*</span></label>
+          <input type="text" id="newspaper-title" name="newspaper-title" required>
+
+          <label for="newspaper-name">Newspaper Name <span class="required">*</span></label>
+          <input type="text" id="newspaper-name" name="newspaper-name" placeholder="e.g., N.Y. Times" required>
+
+          <label for="newspaper-date">Date <span class="required">*</span></label>
+          <input type="text" id="newspaper-date" name="newspaper-date" placeholder="Select date" required>
+
+          <label for="newspaper-page">Page</label>
+          <input type="text" id="newspaper-page" name="newspaper-page" placeholder="e.g., A1">
+      </div>
+
+      <!-- Internet Source Fields (B18) -->
+      <div id="internet-fields" class="citation-fields">
+          <label for="internet-author">Author</label>
+          <input type="text" id="internet-author" name="internet-author">
+
+          <label for="internet-title">Title <span class="required">*</span></label>
+          <input type="text" id="internet-title" name="internet-title" required>
+
+          <label for="internet-website">Website Name <span class="required">*</span></label>
+          <input type="text" id="internet-website" name="internet-website" required>
+
+          <label for="internet-date">Date</label>
+          <input type="text" id="internet-date" name="internet-date" placeholder="Select date">
+
+          <label for="internet-url">URL <span class="required">*</span></label>
+          <input type="url" id="internet-url" name="internet-url" required>
+      </div>
+
+      <!-- Court Document Fields (B17) -->
+      <div id="court-document-fields" class="citation-fields">
+          <label for="court-doc-type">Document Type <span class="required">*</span></label>
+          <select id="court-doc-type" name="court-doc-type" required>
+              <option value="" disabled selected>Select Document Type</option>
+              <option value="Motion to Dismiss">Motion to Dismiss</option>
+              <option value="Memorandum in Support of Motion to Dismiss">Memorandum in Support of Motion to Dismiss</option>
+              <option value="Brief for Plaintiff">Brief for Plaintiff</option>
+              <option value="Brief for Defendant">Brief for Defendant</option>
+              <option value="Complaint">Complaint</option>
+              <option value="Answer">Answer</option>
+              <option value="Reply Brief">Reply Brief</option>
+              <option value="Amicus Curiae Brief">Amicus Curiae Brief</option>
+              <option value="Declaration">Declaration</option>
+              <option value="Affidavit">Affidavit</option>
+          </select>
+
+          <label for="court-doc-page">Page</label>
+          <input type="text" id="court-doc-page" name="court-doc-page" placeholder="e.g., 3">
+
+          <label for="court-doc-case">Case Name <span class="required">*</span></label>
+          <input type="text" id="court-doc-case" name="court-doc-case" placeholder="e.g., Smith v. Jones" required>
+
+          <label for="court-doc-docket">Docket Number <span class="required">*</span></label>
+          <input type="text" id="court-doc-docket" name="court-doc-docket" placeholder="e.g., 12-cv-345" required>
+
+          <label for="court-doc-court">Court <span class="required">*</span></label>
+          <input type="text" id="court-doc-court" name="court-doc-court" placeholder="e.g., S.D.N.Y." required>
+      </div>
+
+      <!-- Buttons and Citation Display -->
+      <div class="button-group">
+        <button type="button" id="generate-citation" onclick="generateCitation()" aria-label="Generate citation">Generate Citation</button>
+      </div>
+
+      <div id="citation-result" role="status" aria-live="polite">
+          <h2>Your Citation</h2>
+          <p id="generated-citation"></p>
+          <button type="button" id="copy-citation" class="copy-button" onclick="copyCitation()" aria-label="Copy citation to clipboard">Copy</button>
+      </div>
+
+      <div class="button-group">
+        <button type="button" id="save-citation" onclick="saveCitation()" aria-label="Save citation">Save Citation</button>
+        <span class="save-explanation">(Saves to a list for later export)</span>
+      </div>
+    </form>
+
+    <div id="saved-citations">
+        <h2>Saved Citations</h2>
+        <ul id="citation-list"></ul>
+        <div class="button-group">
+          <button type="button" class="export-button" onclick="exportCitations()" aria-label="Export saved citations">Export Citations</button>
+          <button type="button" class="clear-button" onclick="clearCitations()" aria-label="Clear all saved citations">Clear All</button>
+        </div>
+    </div>
+  </div>
+
+  <footer>
+      <div class="footer-links">
+          <a href="#" id="privacy-policy-link">Privacy Policy</a>
+          <span class="footer-divider"></span>
+          <a href="#" id="equity-statement-link">Equity Statement</a>
+          <span class="footer-divider"></span>
+          <a href="#" id="disclaimer-link">Disclaimer</a>
+      </div>
+      <p class="footer-copyright">&copy; 2026 Kai Watanabe</p>
+  </footer>
+
+  <!-- Modal for Privacy Policy -->
+  <div id="privacy-policy-modal" class="modal" role="dialog" aria-modal="true">
+      <div class="modal-content">
+          <h2>Privacy Policy</h2>
+          <p class="modal-updated">Last updated: March 2026</p>
+          <p>
+            This citation generator is designed with your privacy in mind. All citation data is stored locally in your browser using localStorage. No personal data is collected, transmitted to, or stored on any external server.
+          </p>
+          <p>
+            Third-party libraries (Flatpickr, Particles.js) are loaded from CDN services. No analytics or tracking is implemented by this tool.
+          </p>
+          <button aria-label="Close privacy policy">Close</button>
+      </div>
+  </div>
+
+  <!-- Modal for Equity Statement -->
+  <div id="equity-statement-modal" class="modal" role="dialog" aria-modal="true">
+      <div class="modal-content">
+          <h2>Equity Statement</h2>
+          <p>
+            This tool is built on the principle that access to legal citation resources should be free and equitable for all.
+          </p>
+          <ul>
+            <li>Free to use with no subscriptions or paywalls</li>
+            <li>No registration or account required</li>
+            <li>Lightweight design for slower connections and older devices</li>
+            <li>Accessible design for users of all abilities</li>
+            <li>Works across all modern browsers and devices</li>
+          </ul>
+          <p>
+            Everyone deserves access to proper citation tools, regardless of their institution or financial situation.
+          </p>
+          <button aria-label="Close equity statement">Close</button>
+      </div>
+  </div>
+
+  <!-- Modal for Disclaimer -->
+  <div id="disclaimer-modal" class="modal" role="dialog" aria-modal="true">
+      <div class="modal-content">
+          <h2>Disclaimer</h2>
+          <p>
+            This citation generator is provided as a reference tool only. While every effort has been made to ensure Bluebook compliance, accuracy is not guaranteed.
+          </p>
+          <ul>
+            <li>Users are solely responsible for verifying all generated citations against <i>The Bluebook: A Uniform System of Citation</i></li>
+            <li>This tool does not constitute legal advice</li>
+            <li>Citations stored using the save feature rely on browser localStorage, which may be cleared by the browser; the developer accepts no responsibility for data loss</li>
+            <li>This tool is not affiliated with or endorsed by the Harvard Law Review Association</li>
+          </ul>
+          <p>
+            By using this tool, you acknowledge and accept these terms.
+          </p>
+          <button aria-label="Close disclaimer">Close</button>
+      </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/VincentGarreau/particles.js/particles.min.js"></script>
+</body>
+</html>
